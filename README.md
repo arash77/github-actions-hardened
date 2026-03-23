@@ -87,7 +87,7 @@ updates:
 The `evals/evals.json` file contains three test cases covering:
 - TypeScript monorepo with pnpm
 - Docker build + GHCR push (security audit scenario)
-- Go CI without internet access (SHA resolution handling)
+- Go CI without internet access (version verification handling)
 
 ## License
 

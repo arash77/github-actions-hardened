@@ -34,7 +34,6 @@ jobs:
   test:
     permissions:
       contents: read       # checkout
-      checks: write        # post test results
 ```
 
 Common permission scopes:
@@ -142,7 +141,6 @@ jobs:
 
     permissions:
       contents: read
-      checks: write
 
     strategy:
       fail-fast: false
@@ -348,10 +346,4 @@ Adapt Pattern A's Node.js CI to other ecosystems:
 
 **Separate `actions/cache` step when the setup action has a `cache:` parameter** — Redundant and error-prone. Use the built-in parameter where available.
 
----
-
-## Related Skills
-
-- `github-actions-templates` — Generic patterns without hardening (for quick prototypes)
-- `secrets-management` — Vault integration, secret rotation, credential handling
-- `deployment-pipeline-design` — Multi-stage pipeline architecture with approval gates
+**`run: echo "${{ github.event.pull_request.title }}"`** — Direct interpolation of untrusted input in `run:` blocks enables script injection. Always pass untrusted values through environment variables instead.
